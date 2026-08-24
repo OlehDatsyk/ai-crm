@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit Customer" if customer else "New Customer" }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/customers">Customers</a> / {{ "Edit" if customer else "New" }}</div>
+<div class="page-header"><h1>{{ "Edit Customer" if customer else "New Customer" }}</h1></div>
+
+<div class="card">
+  <form method="post" action="{{ ('/customers/' ~ customer.id ~ '/edit') if customer else '/customers/new' }}">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label for="name">Account Name</label>
+        <input type="text" id="name" name="name" required value="{{ customer.name if customer else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          {% for s in statuses %}
+          <option value="{{ s.value }}" {{ "selected" if customer and customer.status == s }}>{{ s.value | humanize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="lifetime_value">Lifetime Value ($)</label>
+        <input type="number" id="lifetime_value" name="lifetime_value" min="0" step="0.01" value="{{ customer.lifetime_value if customer else 0 }}">
+      </div>
+      <div class="form-group">
+        <label for="owner">Account Owner</label>
+        <input type="text" id="owner" name="owner" value="{{ customer.owner if customer else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="contact_id">Primary Contact</label>
+        <select id="contact_id" name="contact_id">
+          <option value="">- None -</option>
+          {% for c in contacts %}
+          <option value="{{ c.id }}" {{ "selected" if customer and customer.contact_id == c.id }}>{{ c.full_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="company_id">Company</label>
+        <select id="company_id" name="company_id">
+          <option value="">- None -</option>
+          {% for c in companies %}
+          <option value="{{ c.id }}" {{ "selected" if customer and customer.company_id == c.id }}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes">{{ customer.notes if customer else '' }}</textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{ "Save Changes" if customer else "Create Customer" }}</button>
+      <a href="{{ ('/customers/' ~ customer.id) if customer else '/customers' }}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

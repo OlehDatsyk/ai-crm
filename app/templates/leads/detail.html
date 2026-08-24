@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ lead.title }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/leads">Leads</a> / {{ lead.title }}</div>
+<div class="detail-header">
+  <div class="avatar-title">
+    <div class="avatar-circle">✦</div>
+    <div>
+      <h1>{{ lead.title }}</h1>
+      <p class="subtitle"><span class="badge badge-accent">{{ lead.status | humanize }}</span> · {{ lead.source | humanize }}</p>
+    </div>
+  </div>
+  <div class="page-actions">
+    <a href="/leads/{{ lead.id }}/edit" class="btn btn-secondary">Edit</a>
+    <form method="post" action="/leads/{{ lead.id }}/delete" data-confirm="Delete this lead?">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="card">
+      <div class="section-title">Lead Details</div>
+      <div class="field-list">
+        <div class="field-row"><span class="field-label">Score</span><span class="field-value">{{ lead.score }}/100</span></div>
+        <div class="field-row"><span class="field-label">Estimated Value</span><span class="field-value">{{ lead.estimated_value | currency }}</span></div>
+        <div class="field-row"><span class="field-label">Contact</span><span class="field-value">{% if lead.contact %}<a href="/contacts/{{ lead.contact.id }}">{{ lead.contact.full_name }}</a>{% else %}-{% endif %}</span></div>
+        <div class="field-row"><span class="field-label">Company</span><span class="field-value">{% if lead.company %}<a href="/companies/{{ lead.company.id }}">{{ lead.company.name }}</a>{% else %}-{% endif %}</span></div>
+      </div>
+      {% if lead.description %}
+      <div class="section-title">Description</div>
+      <p>{{ lead.description }}</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      {% include "partials/notes_panel.html" %}
+    </div>
+  </div>
+
+  <div>
+    {% set title = "AI Lead Summary" %}
+    {% set action = "/leads/" ~ lead.id ~ "/summarize" %}
+    {% set button_label = "Regenerate Summary" if lead.ai_summary else "Summarize Lead" %}
+    {% set content = lead.ai_summary %}
+    {% set empty_hint = "Generate a concise AI summary of this lead, including risks and a recommended next action." %}
+    {% include "partials/ai_summary_panel.html" %}
+
+    <div style="height:16px;"></div>
+    {% set related_type = "lead" %}
+    {% set related_id = lead.id %}
+    {% include "partials/ai_followups_panel.html" %}
+
+    <div style="height:16px;"></div>
+    {% set recipient_name = lead.contact.first_name if lead.contact else "" %}
+    {% include "partials/ai_email_panel.html" %}
+
+    <div style="height:16px;"></div>
+    <div class="card">
+      {% include "partials/tasks_panel.html" %}
+    </div>
+  </div>
+</div>
+{% endblock %}

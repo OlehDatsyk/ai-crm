@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ meeting.title }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/meetings">Meetings</a> / {{ meeting.title }}</div>
+<div class="detail-header">
+  <div class="avatar-title">
+    <div class="avatar-circle">◷</div>
+    <div>
+      <h1>{{ meeting.title }}</h1>
+      <p class="subtitle">{{ meeting.starts_at | datetime }} {{ "· " ~ meeting.location if meeting.location }}</p>
+    </div>
+  </div>
+  <div class="page-actions">
+    <a href="/meetings/{{ meeting.id }}/edit" class="btn btn-secondary">Edit</a>
+    <form method="post" action="/meetings/{{ meeting.id }}/delete" data-confirm="Delete this meeting?">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="card">
+      <div class="section-title">Meeting Details</div>
+      <div class="field-list">
+        <div class="field-row"><span class="field-label">Ends At</span><span class="field-value">{{ meeting.ends_at | datetime if meeting.ends_at else "-" }}</span></div>
+        <div class="field-row"><span class="field-label">Status</span><span class="field-value">{{ meeting.status | humanize }}</span></div>
+        <div class="field-row"><span class="field-label">Attendees</span><span class="field-value">{{ meeting.attendees or "-" }}</span></div>
+      </div>
+      {% if meeting.agenda %}
+      <div class="section-title">Agenda</div>
+      <p>{{ meeting.agenda }}</p>
+      {% endif %}
+      {% if meeting.notes %}
+      <div class="section-title">Raw Notes</div>
+      <p style="white-space: pre-wrap;">{{ meeting.notes }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div>
+    {% set title = "AI Meeting Summary" %}
+    {% set action = "/meetings/" ~ meeting.id ~ "/summarize" %}
+    {% set button_label = "Regenerate Summary" if meeting.ai_summary else "Summarize Meeting" %}
+    {% set content = meeting.ai_summary %}
+    {% set empty_hint = "Turn your raw meeting notes into a clean overview, decisions, and action items." %}
+    {% include "partials/ai_summary_panel.html" %}
+  </div>
+</div>
+{% endblock %}

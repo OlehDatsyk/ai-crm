@@ -146,13 +146,13 @@ quality. The issues below are refinements, not fundamental flaws.
 **9. Static analysis (`ruff`) surfaces mostly stylistic modernization opportunities**
 - **Description:** A `ruff` pass found 333 findings, but the overwhelming majority are
   cosmetic Python-typing modernizations, not bugs:
-  - 173× `Optional[X]` could be written as `X | None` (PEP 604, Python 3.10+ style).
-  - 100× `B008` "function call in default argument" - these are all instances of
+  - 173x `Optional[X]` could be written as `X | None` (PEP 604, Python 3.10+ style).
+  - 100x `B008` "function call in default argument" - these are all instances of
     FastAPI's standard `db: Session = Depends(get_db)` dependency-injection pattern,
     which is the *correct*, idiomatic way to use FastAPI. This is a well-known false
     positive; add a per-project `ruff` ignore for `B008` (or scope it to non-FastAPI
     files) rather than changing the code.
-  - 16× `F821` "undefined name" on SQLAlchemy relationship type hints like
+  - 16x `F821` "undefined name" on SQLAlchemy relationship type hints like
     `Mapped[List["Contact"]]`. These are also false positives: SQLAlchemy resolves these
     forward-reference strings at runtime via its mapper registry, not via static import
     resolution, and the app/tests run and pass correctly. `ruff` doesn't understand this

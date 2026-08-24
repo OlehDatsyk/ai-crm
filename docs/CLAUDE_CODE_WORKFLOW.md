@@ -12,8 +12,8 @@ this repository.
 
 ## 1. Project generation
 
-Claude Code is effective at scaffolding a new feature end-to-end — model,
-schema, router, templates, and tests — in one pass, because it can read the
+Claude Code is effective at scaffolding a new feature end-to-end - model,
+schema, router, templates, and tests - in one pass, because it can read the
 existing patterns in the repo and match them.
 
 **Example prompt:**
@@ -45,7 +45,7 @@ tedious and error-prone by hand.
 The _form_to_dict() helper functions in app/routers/*.py are nearly
 identical. Extract a shared helper into app/services/forms.py that takes a
 field spec and returns a clean dict, then update every router to use it.
-Keep all existing behavior identical — run the test suite after each file
+Keep all existing behavior identical - run the test suite after each file
 you change.
 ```
 
@@ -74,7 +74,7 @@ Claude Code will:
 1. Search `app/routers/pipeline.py` for the `/stage` endpoint.
 2. Reproduce the bug by reading the code path (`DealStage(new_stage)` raising
    an uncaught `ValueError`).
-3. Fix it (this exact bug is already fixed in `app/routers/pipeline.py` —
+3. Fix it (this exact bug is already fixed in `app/routers/pipeline.py` -
    see the `try/except ValueError` block in `move_deal_stage`).
 4. Add `tests/test_pipeline.py::test_move_deal_stage_rejects_invalid_stage`
    as a regression test.
@@ -124,7 +124,7 @@ docs/ARCHITECTURE.md's data model diagram to include it.
 ```
 
 Claude Code is well-suited to keeping documentation in sync with code changes
-because it can read both simultaneously and cross-reference them — for
+because it can read both simultaneously and cross-reference them - for
 example, verifying every route in `app/routers/` has a corresponding entry in
 `docs/API.md`.
 
@@ -150,7 +150,7 @@ claude
 ```
 
 Common terminal commands Claude Code will use on your behalf during a
-session (shown here for reference — you don't need to type these yourself,
+session (shown here for reference - you don't need to type these yourself,
 just ask in plain English):
 
 ```bash
@@ -189,7 +189,7 @@ Try these prompts yourself, in order of increasing difficulty:
 
 1. *"Add a `favorite` boolean column to the Contact model, a migration for
    it, and a star icon toggle on the contact list page."*
-2. *"Add pagination to the Companies list page — 25 per page, with Prev/Next
+2. *"Add pagination to the Companies list page - 25 per page, with Prev/Next
    links that preserve the search query."*
 3. *"Add a simple username/password login using FastAPI's session
    middleware, and protect every route except /health behind it."*
@@ -200,5 +200,5 @@ Try these prompts yourself, in order of increasing difficulty:
    pipeline as a CSV file."*
 
 Each of these is a realistic, scoped task that exercises project generation,
-refactoring, debugging, testing, and documentation — the same skills
+refactoring, debugging, testing, and documentation - the same skills
 demonstrated throughout this file.

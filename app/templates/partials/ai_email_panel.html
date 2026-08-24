@@ -1,0 +1,35 @@
+<div class="ai-panel">
+  <div class="ai-panel-header">✨ AI Email Drafting</div>
+  <form data-ai-email-form data-panel="ai-email-{{ related_id }}"
+    data-related-type="{{ related_type }}" data-related-id="{{ related_id }}">
+    <div class="form-group">
+      <label for="purpose-{{ related_id }}">What's the email about?</label>
+      <input type="text" id="purpose-{{ related_id }}" name="purpose" required
+        placeholder="e.g. Following up after our demo call">
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="recipient-{{ related_id }}">Recipient name</label>
+        <input type="text" id="recipient-{{ related_id }}" name="recipient_name" value="{{ recipient_name or '' }}">
+      </div>
+      <div class="form-group">
+        <label for="tone-{{ related_id }}">Tone</label>
+        <select id="tone-{{ related_id }}" name="tone">
+          <option value="professional">Professional</option>
+          <option value="friendly">Friendly</option>
+          <option value="formal">Formal</option>
+          <option value="concise">Concise</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="context-{{ related_id }}">Extra context (optional)</label>
+      <textarea id="context-{{ related_id }}" name="context" placeholder="Anything specific to mention..."></textarea>
+    </div>
+    <button type="submit" class="btn btn-ai btn-sm">Draft Email</button>
+  </form>
+  <div id="ai-email-{{ related_id }}" style="margin-top: 12px;">
+    <div class="ai-loading"><span class="spinner"></span> Drafting...</div>
+    <p class="ai-empty">Fill in the purpose above and click "Draft Email" to generate a ready-to-send message.</p>
+  </div>
+</div>

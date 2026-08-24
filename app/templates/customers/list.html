@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Customers</h1>
+    <p class="subtitle">{{ customers | length }} customer accounts</p>
+  </div>
+  <div class="page-actions">
+    <form method="get" style="display:flex; gap:8px;">
+      <input type="search" name="q" placeholder="Filter by name..." value="{{ q }}">
+    </form>
+    <a href="/customers/new" class="btn btn-primary">+ New Customer</a>
+  </div>
+</div>
+
+<div class="table-wrap">
+  {% if customers %}
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Status</th><th>Lifetime Value</th><th>Owner</th><th>Company</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for customer in customers %}
+      <tr>
+        <td><a href="/customers/{{ customer.id }}" class="row-link">{{ customer.name }}</a></td>
+        <td>
+          {% set s = customer.status.value %}
+          <span class="badge {{ 'badge-success' if s == 'active' else ('badge-warning' if s == 'at_risk' else ('badge-danger' if s == 'churned' else 'badge-neutral')) }}">{{ customer.status | humanize }}</span>
+        </td>
+        <td>{{ customer.lifetime_value | currency }}</td>
+        <td>{{ customer.owner or "-" }}</td>
+        <td>{% if customer.company %}<a href="/companies/{{ customer.company.id }}">{{ customer.company.name }}</a>{% else %}-{% endif %}</td>
+        <td class="row-actions">
+          <a href="/customers/{{ customer.id }}/edit" class="btn btn-secondary btn-sm">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-icon">◆</span>
+    <p>No customers found.</p>
+    <a href="/customers/new" class="btn btn-primary">Add your first customer</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ deal.title }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/pipeline">Sales Pipeline</a> / {{ deal.title }}</div>
+<div class="detail-header">
+  <div class="avatar-title">
+    <div class="avatar-circle">⬈</div>
+    <div>
+      <h1>{{ deal.title }}</h1>
+      <p class="subtitle"><span class="badge badge-accent">{{ deal.stage | humanize }}</span> · {{ deal.value | currency }} · {{ deal.probability }}% probability</p>
+    </div>
+  </div>
+  <div class="page-actions">
+    <a href="/pipeline/{{ deal.id }}/edit" class="btn btn-secondary">Edit</a>
+    <form method="post" action="/pipeline/{{ deal.id }}/delete" data-confirm="Delete this deal?">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="card">
+      <div class="section-title">Deal Details</div>
+      <div class="field-list">
+        <div class="field-row"><span class="field-label">Expected Close</span><span class="field-value">{{ deal.expected_close_date or "-" }}</span></div>
+        <div class="field-row"><span class="field-label">Company</span><span class="field-value">{% if deal.company %}<a href="/companies/{{ deal.company.id }}">{{ deal.company.name }}</a>{% else %}-{% endif %}</span></div>
+        <div class="field-row"><span class="field-label">Contact</span><span class="field-value">{% if deal.contact %}<a href="/contacts/{{ deal.contact.id }}">{{ deal.contact.full_name }}</a>{% else %}-{% endif %}</span></div>
+        <div class="field-row"><span class="field-label">Customer</span><span class="field-value">{% if deal.customer %}<a href="/customers/{{ deal.customer.id }}">{{ deal.customer.name }}</a>{% else %}-{% endif %}</span></div>
+      </div>
+      {% if deal.notes %}
+      <div class="section-title">Notes</div>
+      <p>{{ deal.notes }}</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div class="section-title">Move Stage</div>
+      <form method="post" action="/pipeline/{{ deal.id }}/edit" class="form-grid">
+        <input type="hidden" name="title" value="{{ deal.title }}">
+        <input type="hidden" name="value" value="{{ deal.value }}">
+        <input type="hidden" name="probability" value="{{ deal.probability }}">
+        <input type="hidden" name="expected_close_date" value="{{ deal.expected_close_date or '' }}">
+        <input type="hidden" name="notes" value="{{ deal.notes or '' }}">
+        <input type="hidden" name="company_id" value="{{ deal.company_id or '' }}">
+        <input type="hidden" name="contact_id" value="{{ deal.contact_id or '' }}">
+        <input type="hidden" name="customer_id" value="{{ deal.customer_id or '' }}">
+        <div class="form-group">
+          <select name="stage">
+            {% for s in stages %}
+            <option value="{{ s.value }}" {{ "selected" if deal.stage == s }}>{{ s.value | humanize }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-secondary">Update Stage</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      {% include "partials/notes_panel.html" %}
+    </div>
+  </div>
+
+  <div>
+    {% set title = "AI Sales Recommendations" %}
+    {% set action = "/pipeline/" ~ deal.id ~ "/recommend" %}
+    {% set button_label = "Regenerate Recommendations" if deal.ai_recommendation else "Get Recommendations" %}
+    {% set content = deal.ai_recommendation %}
+    {% set empty_hint = "Get AI-powered suggestions to help move this deal toward close." %}
+    {% include "partials/ai_summary_panel.html" %}
+
+    <div style="height:16px;"></div>
+    <div class="card">
+      {% include "partials/tasks_panel.html" %}
+    </div>
+  </div>
+</div>
+{% endblock %}

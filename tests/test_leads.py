@@ -36,7 +36,7 @@ def test_update_lead_status(client):
 
 
 def test_lead_summarize_without_api_key_shows_friendly_message(client):
-    """AI is disabled in tests (no OPENAI_API_KEY) — summarizing should not
+    """AI is disabled in tests (no OPENAI_API_KEY) - summarizing should not
     crash; it should store a friendly explanatory message instead."""
     created = client.post("/api/leads", json={"title": "AI Test Lead"}).json()
 

@@ -25,14 +25,14 @@ next steps on adding it). All endpoints are open when running locally.
 - All request/response bodies are JSON.
 - Timestamps are ISO 8601 strings.
 - Every resource has a numeric `id`, `created_at`, and `updated_at`.
-- `PUT` endpoints accept **partial updates** — only send the fields you want
+- `PUT` endpoints accept **partial updates** - only send the fields you want
   to change.
 - Successful `DELETE` requests return `204 No Content`.
 - Not-found records return `404` with `{"detail": "..."}`.
 
 ---
 
-## Companies — `/api/companies`
+## Companies - `/api/companies`
 
 | Method | Path | Description |
 |---|---|---|
@@ -49,17 +49,17 @@ curl -X POST http://127.0.0.1:8000/api/companies \
   -d '{"name": "Acme Corp", "industry": "Manufacturing", "city": "Springfield"}'
 ```
 
-## Contacts — `/api/contacts`
+## Contacts - `/api/contacts`
 
 Same CRUD shape as Companies. Fields: `first_name`, `last_name`, `email`,
 `phone`, `job_title`, `department`, `notes`, `company_id`.
 
-## Customers — `/api/customers`
+## Customers - `/api/customers`
 
 Fields: `name`, `status` (`active` / `inactive` / `at_risk` / `churned`),
 `lifetime_value`, `owner`, `notes`, `contact_id`, `company_id`.
 
-## Leads — `/api/leads`
+## Leads - `/api/leads`
 
 Fields: `title`, `status` (`new` / `contacted` / `qualified` / `unqualified`
 / `converted`), `source` (`website` / `referral` / `cold_outreach` /
@@ -68,7 +68,7 @@ Fields: `title`, `status` (`new` / `contacted` / `qualified` / `unqualified`
 
 Query param: `?status=qualified` to filter.
 
-## Deals — `/api/deals` (Sales Pipeline)
+## Deals - `/api/deals` (Sales Pipeline)
 
 Fields: `title`, `stage` (`prospecting` / `qualification` / `proposal` /
 `negotiation` / `closed_won` / `closed_lost`), `value`, `probability` (0-100),
@@ -84,22 +84,22 @@ Content-Type: application/json
 {"stage": "negotiation"}
 ```
 
-## Tasks — `/api/tasks`
+## Tasks - `/api/tasks`
 
 Fields: `title`, `description`, `status` (`open` / `in_progress` /
 `completed` / `cancelled`), `priority` (`low` / `medium` / `high` /
 `urgent`), `due_date`, `assignee`, `related_type`, `related_id`.
 
 `related_type` is one of `company`, `contact`, `customer`, `lead`, `deal`,
-`meeting` — combined with `related_id`, it links the task to any record.
+`meeting` - combined with `related_id`, it links the task to any record.
 
-## Notes — `/api/notes`
+## Notes - `/api/notes`
 
 Fields: `body`, `author`, `related_type`, `related_id`.
 
 Query params: `?related_type=lead&related_id=5` to list notes for one record.
 
-## Meetings — `/api/meetings`
+## Meetings - `/api/meetings`
 
 Fields: `title`, `starts_at`, `ends_at`, `location`, `attendees`, `agenda`,
 `notes`, `status` (`scheduled` / `completed` / `cancelled`), `related_type`,
@@ -107,10 +107,10 @@ Fields: `title`, `starts_at`, `ends_at`, `location`, `attendees`, `agenda`,
 
 ---
 
-## AI Endpoints — `/api/ai`
+## AI Endpoints - `/api/ai`
 
 These power the AI features described in the README. They all return `200`
-even when AI is not configured — check the `ai_enabled` field in the
+even when AI is not configured - check the `ai_enabled` field in the
 response to distinguish a real AI result from a fallback message.
 
 ### `POST /api/ai/draft-email`

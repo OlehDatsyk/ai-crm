@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}{{ company.name }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/companies">Companies</a> / {{ company.name }}</div>
+<div class="detail-header">
+  <div class="avatar-title">
+    <div class="avatar-circle">{{ company.name[0] | upper }}</div>
+    <div>
+      <h1>{{ company.name }}</h1>
+      <p class="subtitle">{{ company.industry or "No industry set" }} {{ "· " ~ company.city if company.city }}</p>
+    </div>
+  </div>
+  <div class="page-actions">
+    <a href="/companies/{{ company.id }}/edit" class="btn btn-secondary">Edit</a>
+    <form method="post" action="/companies/{{ company.id }}/delete" data-confirm="Delete {{ company.name }}? This also removes its contacts, leads, customers, and deals.">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="card">
+      <div class="section-title">Overview</div>
+      <div class="field-list">
+        <div class="field-row"><span class="field-label">Website</span><span class="field-value">{{ company.website or "-" }}</span></div>
+        <div class="field-row"><span class="field-label">Phone</span><span class="field-value">{{ company.phone or "-" }}</span></div>
+        <div class="field-row"><span class="field-label">Address</span><span class="field-value">{{ company.address or "-" }}</span></div>
+        <div class="field-row"><span class="field-label">Employees</span><span class="field-value">{{ company.employee_count or "-" }}</span></div>
+        <div class="field-row"><span class="field-label">Annual Revenue</span><span class="field-value">{{ company.annual_revenue | currency }}</span></div>
+      </div>
+      {% if company.description %}
+      <div class="section-title">Description</div>
+      <p>{{ company.description }}</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div class="section-title">Contacts ({{ company.contacts | length }})</div>
+      {% if company.contacts %}
+        <div class="field-list">
+          {% for contact in company.contacts %}
+          <div class="field-row">
+            <a href="/contacts/{{ contact.id }}" class="row-link">{{ contact.full_name }}</a>
+            <span class="field-value">{{ contact.job_title or "" }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="ai-empty">No contacts linked yet.</p>
+      {% endif %}
+      <a href="/contacts/new" class="btn btn-secondary btn-sm" style="margin-top:10px;">+ Add Contact</a>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Open Deals ({{ company.deals | length }})</div>
+      {% if company.deals %}
+        <div class="field-list">
+          {% for deal in company.deals %}
+          <div class="field-row">
+            <a href="/pipeline/{{ deal.id }}" class="row-link">{{ deal.title }}</a>
+            <span class="badge badge-accent">{{ deal.stage | humanize }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="ai-empty">No deals linked yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      {% include "partials/notes_panel.html" with context %}
+    </div>
+  </div>
+
+  <div>
+    {% set related_type = "company" %}
+    {% set related_id = company.id %}
+    {% include "partials/ai_followups_panel.html" %}
+    <div style="height:16px;"></div>
+    {% set recipient_name = "" %}
+    {% include "partials/ai_email_panel.html" %}
+    <div style="height:16px;"></div>
+    <div class="card">
+      {% include "partials/tasks_panel.html" with context %}
+    </div>
+  </div>
+</div>
+{% endblock %}

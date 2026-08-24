@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Search</h1>
+    <p class="subtitle">{% if q %}{{ total_results }} results for "{{ q }}"{% else %}Search across companies, contacts, customers, leads, and deals.{% endif %}</p>
+  </div>
+</div>
+
+<form method="get" class="card" style="margin-bottom: 20px;">
+  <div class="form-group full">
+    <input type="search" name="q" placeholder="Search everything..." value="{{ q }}" autofocus>
+  </div>
+</form>
+
+{% if q %}
+  {% if total_results == 0 %}
+  <div class="empty-state">
+    <span class="empty-icon">⌕</span>
+    <p>No results found for "{{ q }}".</p>
+  </div>
+  {% else %}
+
+  {% if results.companies %}
+  <div class="card search-group">
+    <h3>Companies</h3>
+    {% for c in results.companies %}
+    <div class="search-result-row"><a href="/companies/{{ c.id }}">{{ c.name }}</a> <span class="form-hint">{{ c.industry or "" }}</span></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if results.contacts %}
+  <div class="card search-group">
+    <h3>Contacts</h3>
+    {% for c in results.contacts %}
+    <div class="search-result-row"><a href="/contacts/{{ c.id }}">{{ c.full_name }}</a> <span class="form-hint">{{ c.email or "" }}</span></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if results.customers %}
+  <div class="card search-group">
+    <h3>Customers</h3>
+    {% for c in results.customers %}
+    <div class="search-result-row"><a href="/customers/{{ c.id }}">{{ c.name }}</a> <span class="badge badge-neutral">{{ c.status | humanize }}</span></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if results.leads %}
+  <div class="card search-group">
+    <h3>Leads</h3>
+    {% for l in results.leads %}
+    <div class="search-result-row"><a href="/leads/{{ l.id }}">{{ l.title }}</a> <span class="badge badge-accent">{{ l.status | humanize }}</span></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if results.deals %}
+  <div class="card search-group">
+    <h3>Deals</h3>
+    {% for d in results.deals %}
+    <div class="search-result-row"><a href="/pipeline/{{ d.id }}">{{ d.title }}</a> <span class="form-hint">{{ d.value | currency }}</span></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% endif %}
+{% endif %}
+{% endblock %}

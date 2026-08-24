@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Tasks</h1>
+    <p class="subtitle">{{ tasks | length }} tasks</p>
+  </div>
+  <div class="page-actions">
+    <a href="/tasks/new" class="btn btn-primary">+ New Task</a>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <a href="/tasks" class="filter-chip {{ 'active' if not status }}">All</a>
+  {% for s in statuses %}
+  <a href="/tasks?status={{ s.value }}" class="filter-chip {{ 'active' if status == s.value }}">{{ s.value | humanize }}</a>
+  {% endfor %}
+</div>
+
+<div class="table-wrap">
+  {% if tasks %}
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Priority</th><th>Status</th><th>Due Date</th><th>Assignee</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for task in tasks %}
+      <tr>
+        <td>
+          <span class="row-link">{{ task.title }}</span>
+          {% if task.description %}<div class="form-hint">{{ task.description[:80] }}{{ "..." if task.description|length > 80 }}</div>{% endif %}
+        </td>
+        <td>
+          {% set p = task.priority.value %}
+          <span class="badge {{ 'badge-danger' if p in ['high','urgent'] else ('badge-warning' if p == 'medium' else 'badge-neutral') }}">{{ task.priority | humanize }}</span>
+        </td>
+        <td>
+          {% set s = task.status.value %}
+          <span class="badge {{ 'badge-success' if s == 'completed' else ('badge-info' if s == 'in_progress' else 'badge-neutral') }}">{{ task.status | humanize }}</span>
+        </td>
+        <td>{{ task.due_date | datetime if task.due_date else "-" }}</td>
+        <td>{{ task.assignee or "-" }}</td>
+        <td class="row-actions">
+          {% if task.status.value != 'completed' %}
+          <form method="post" action="/tasks/{{ task.id }}/complete" class="inline-form">
+            <button type="submit" class="btn btn-secondary btn-sm">Complete</button>
+          </form>
+          {% endif %}
+          <a href="/tasks/{{ task.id }}/edit" class="btn btn-secondary btn-sm">Edit</a>
+          <form method="post" action="/tasks/{{ task.id }}/delete" class="inline-form" data-confirm="Delete this task?">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-icon">☑</span>
+    <p>No tasks found.</p>
+    <a href="/tasks/new" class="btn btn-primary">Add your first task</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

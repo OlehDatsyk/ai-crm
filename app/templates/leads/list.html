@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Leads{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Leads</h1>
+    <p class="subtitle">{{ leads | length }} leads</p>
+  </div>
+  <div class="page-actions">
+    <a href="/leads/new" class="btn btn-primary">+ New Lead</a>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <a href="/leads" class="filter-chip {{ 'active' if not status }}">All</a>
+  {% for s in statuses %}
+  <a href="/leads?status={{ s.value }}" class="filter-chip {{ 'active' if status == s.value }}">{{ s.value | humanize }}</a>
+  {% endfor %}
+</div>
+
+<div class="table-wrap">
+  {% if leads %}
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Status</th><th>Source</th><th>Score</th><th>Est. Value</th><th>Company</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for lead in leads %}
+      <tr>
+        <td><a href="/leads/{{ lead.id }}" class="row-link">{{ lead.title }}</a></td>
+        <td><span class="badge badge-accent">{{ lead.status | humanize }}</span></td>
+        <td>{{ lead.source | humanize }}</td>
+        <td>{{ lead.score }}/100</td>
+        <td>{{ lead.estimated_value | currency }}</td>
+        <td>{% if lead.company %}<a href="/companies/{{ lead.company.id }}">{{ lead.company.name }}</a>{% else %}-{% endif %}</td>
+        <td class="row-actions">
+          <a href="/leads/{{ lead.id }}/edit" class="btn btn-secondary btn-sm">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-icon">✦</span>
+    <p>No leads found.</p>
+    <a href="/leads/new" class="btn btn-primary">Add your first lead</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

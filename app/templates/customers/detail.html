@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ customer.name }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/customers">Customers</a> / {{ customer.name }}</div>
+<div class="detail-header">
+  <div class="avatar-title">
+    <div class="avatar-circle">{{ customer.name[0] | upper }}</div>
+    <div>
+      <h1>{{ customer.name }}</h1>
+      <p class="subtitle">
+        {% set s = customer.status.value %}
+        <span class="badge {{ 'badge-success' if s == 'active' else ('badge-warning' if s == 'at_risk' else ('badge-danger' if s == 'churned' else 'badge-neutral')) }}">{{ customer.status | humanize }}</span>
+      </p>
+    </div>
+  </div>
+  <div class="page-actions">
+    <a href="/customers/{{ customer.id }}/edit" class="btn btn-secondary">Edit</a>
+    <form method="post" action="/customers/{{ customer.id }}/delete" data-confirm="Delete {{ customer.name }}?">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="card">
+      <div class="section-title">Account Overview</div>
+      <div class="field-list">
+        <div class="field-row"><span class="field-label">Lifetime Value</span><span class="field-value">{{ customer.lifetime_value | currency }}</span></div>
+        <div class="field-row"><span class="field-label">Owner</span><span class="field-value">{{ customer.owner or "Unassigned" }}</span></div>
+        <div class="field-row"><span class="field-label">Primary Contact</span><span class="field-value">{% if customer.contact %}<a href="/contacts/{{ customer.contact.id }}">{{ customer.contact.full_name }}</a>{% else %}-{% endif %}</span></div>
+        <div class="field-row"><span class="field-label">Company</span><span class="field-value">{% if customer.company %}<a href="/companies/{{ customer.company.id }}">{{ customer.company.name }}</a>{% else %}-{% endif %}</span></div>
+      </div>
+      {% if customer.notes %}
+      <div class="section-title">Notes</div>
+      <p>{{ customer.notes }}</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      {% include "partials/notes_panel.html" %}
+    </div>
+  </div>
+
+  <div>
+    <div class="ai-panel">
+      <div class="ai-panel-header">✨ AI Customer Insights</div>
+      <button type="button" class="btn btn-ai btn-sm" data-ai-insights
+        data-panel="ai-insights-{{ customer.id }}" data-customer-id="{{ customer.id }}">
+        Generate Insights
+      </button>
+      <div id="ai-insights-{{ customer.id }}" style="margin-top: 12px;">
+        <div class="ai-loading"><span class="spinner"></span> Analyzing...</div>
+        <p class="ai-empty">Get an AI read on account health, churn/upsell risk, and a recommended next action.</p>
+      </div>
+    </div>
+    <div style="height:16px;"></div>
+    {% set related_type = "customer" %}
+    {% set related_id = customer.id %}
+    {% include "partials/ai_followups_panel.html" %}
+    <div style="height:16px;"></div>
+    {% set recipient_name = customer.contact.first_name if customer.contact else "" %}
+    {% include "partials/ai_email_panel.html" %}
+    <div style="height:16px;"></div>
+    <div class="card">
+      {% include "partials/tasks_panel.html" %}
+    </div>
+  </div>
+</div>
+{% endblock %}

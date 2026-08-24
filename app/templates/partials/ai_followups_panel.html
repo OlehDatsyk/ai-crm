@@ -1,0 +1,13 @@
+<div class="ai-panel">
+  <div class="ai-panel-header">✨ AI Follow-up Suggestions</div>
+  <button type="button" class="btn btn-ai btn-sm" data-ai-followups
+    data-panel="ai-followups-{{ related_id }}"
+    data-related-type="{{ related_type }}"
+    data-related-id="{{ related_id }}">
+    Generate Suggestions
+  </button>
+  <div id="ai-followups-{{ related_id }}" style="margin-top: 12px;">
+    <div class="ai-loading"><span class="spinner"></span> Thinking...</div>
+    <p class="ai-empty">Click "Generate Suggestions" to get AI-recommended next steps for this record.</p>
+  </div>
+</div>

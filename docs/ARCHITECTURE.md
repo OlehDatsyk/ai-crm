@@ -48,7 +48,7 @@ Each feature (Companies, Contacts, Leads, etc.) has **one router file** under
 `app/routers/` that defines both:
 
 1. **HTML page routes** (`GET /companies`, `GET /companies/{id}`, `POST
-   /companies/new`, …) that render Jinja2 templates and handle HTML form
+   /companies/new`, ...) that render Jinja2 templates and handle HTML form
    submissions.
 2. **A JSON API router** (`/api/companies/...`) with full CRUD, validated by
    Pydantic schemas in `app/schemas/`.
@@ -70,27 +70,27 @@ Company 1───* Contact 1───1 Customer
    Task / Note / Meeting ──(generic related_type + related_id)──▶ any entity
 ```
 
-- **Company** — an organization.
-- **Contact** — a person, optionally linked to a `Company`.
-- **Customer** — a converted account; optionally linked to a `Contact` and/or
+- **Company** - an organization.
+- **Contact** - a person, optionally linked to a `Company`.
+- **Customer** - a converted account; optionally linked to a `Contact` and/or
   `Company`. Tracks `status` and `lifetime_value`.
-- **Lead** — a sales opportunity not yet converted; has `status`, `source`,
+- **Lead** - a sales opportunity not yet converted; has `status`, `source`,
   `score`, and an `ai_summary` field populated by the AI summarization feature.
-- **Deal** — an opportunity actively moving through the sales pipeline
+- **Deal** - an opportunity actively moving through the sales pipeline
   (`stage`, `value`, `probability`); has an `ai_recommendation` field.
-- **Task** — a to-do item. Uses a **generic polymorphic relationship**
+- **Task** - a to-do item. Uses a **generic polymorphic relationship**
   (`related_type` + `related_id`) so a task can point at *any* other entity
   without needing a foreign key column per entity type.
-- **Note** — freeform text, same generic relationship pattern as `Task`.
-- **Meeting** — scheduled event with an `ai_summary` field.
+- **Note** - freeform text, same generic relationship pattern as `Task`.
+- **Meeting** - scheduled event with an `ai_summary` field.
 
 ### Why the generic `related_type` / `related_id` pattern for Task and Note?
 
 Adding a dedicated foreign key column to `Task` and `Note` for every entity
-type (`company_id`, `contact_id`, `lead_id`, `deal_id`, …) would work, but it
+type (`company_id`, `contact_id`, `lead_id`, `deal_id`, ...) would work, but it
 means every new entity type requires a schema migration on `Task` and `Note`.
 The generic pattern trades a small amount of type safety (no database-level
-foreign key constraint) for flexibility — new entity types don't require
+foreign key constraint) for flexibility - new entity types don't require
 touching `Task` or `Note` at all. This is a common, pragmatic CRM pattern.
 
 ## 5. AI integration
@@ -118,7 +118,7 @@ cached with `lru_cache` so settings are parsed once per process.
 `app/database.py` builds the SQLAlchemy engine from a single `DATABASE_URL`.
 SQLite gets a `check_same_thread: False` connect arg (required for use with
 FastAPI's threaded request handling); PostgreSQL does not need this. No other
-code differs between the two — this is the benefit of using SQLAlchemy's ORM
+code differs between the two - this is the benefit of using SQLAlchemy's ORM
 layer rather than raw, database-specific SQL.
 
 ## 8. Testing strategy
@@ -134,10 +134,10 @@ test function. This means:
 
 ## 9. Front-end structure
 
-- `app/static/css/style.css` — a single stylesheet using CSS custom
+- `app/static/css/style.css` - a single stylesheet using CSS custom
   properties for theming (light/dark mode switches by swapping variable
   values on `<html data-theme="...">`).
-- `app/static/js/app.js` — dark mode toggle, mobile sidebar toggle, delete
+- `app/static/js/app.js` - dark mode toggle, mobile sidebar toggle, delete
   confirmations, and Kanban drag-and-drop.
-- `app/static/js/ai.js` — `fetch()`-based handlers for the AI panels that
+- `app/static/js/ai.js` - `fetch()`-based handlers for the AI panels that
   render results inline without a full page reload.

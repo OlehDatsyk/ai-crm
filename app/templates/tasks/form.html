@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit Task" if task else "New Task" }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/tasks">Tasks</a> / {{ "Edit" if task else "New" }}</div>
+<div class="page-header"><h1>{{ "Edit Task" if task else "New Task" }}</h1></div>
+
+<div class="card">
+  <form method="post" action="{{ ('/tasks/' ~ task.id ~ '/edit') if task else '/tasks/new' }}">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label for="title">Task Title</label>
+        <input type="text" id="title" name="title" required value="{{ task.title if task else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          {% for s in statuses %}
+          <option value="{{ s.value }}" {{ "selected" if task and task.status == s }}>{{ s.value | humanize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+          {% for p in priorities %}
+          <option value="{{ p.value }}" {{ "selected" if task and task.priority == p }}>{{ p.value | humanize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="due_date">Due Date</label>
+        <input type="datetime-local" id="due_date" name="due_date" value="{{ task.due_date.strftime('%Y-%m-%dT%H:%M') if task and task.due_date else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="assignee">Assignee</label>
+        <input type="text" id="assignee" name="assignee" value="{{ task.assignee if task else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="related_type">Related To (type)</label>
+        <select id="related_type" name="related_type">
+          <option value="">- None -</option>
+          {% for rt in related_types %}
+          <option value="{{ rt.value }}" {{ "selected" if task and task.related_type == rt }}>{{ rt.value | humanize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="related_id">Related To (record ID)</label>
+        <input type="number" id="related_id" name="related_id" min="1" value="{{ task.related_id if task and task.related_id else '' }}">
+        <span class="form-hint">Find the ID in the record's page URL, e.g. /leads/12 -> 12</span>
+      </div>
+      <div class="form-group full">
+        <label for="description">Description</label>
+        <textarea id="description" name="description">{{ task.description if task else '' }}</textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{ "Save Changes" if task else "Create Task" }}</button>
+      <a href="/tasks" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

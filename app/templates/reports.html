@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Reports</h1>
+  <p class="subtitle">Aggregated performance across your CRM.</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Pipeline Value</div>
+    <div class="kpi-value">{{ total_pipeline_value | currency }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Won Value</div>
+    <div class="kpi-value" style="color: var(--success);">{{ won_value | currency }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Lost Value</div>
+    <div class="kpi-value" style="color: var(--danger);">{{ lost_value | currency }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Win Rate</div>
+    <div class="kpi-value">{{ "%.1f"|format(win_rate) }}%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Total Customer LTV</div>
+    <div class="kpi-value">{{ total_lifetime_value | currency }}</div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="card">
+      <h3>Deals by Stage</h3>
+      <div class="bar-chart">
+        {% set max_deals = deals_by_stage.values() | max if deals_by_stage.values() | list | length else 1 %}
+        {% for stage, count in deals_by_stage.items() %}
+        <div class="bar-row">
+          <span class="bar-label">{{ stage | humanize }}</span>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ (count / (max_deals or 1) * 100) if max_deals else 0 }}%;"></div></div>
+          <span class="bar-value">{{ count }} · {{ value_by_stage[stage] | currency }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Leads by Status</h3>
+      <div class="bar-chart">
+        {% set max_leads = leads_by_status.values() | max if leads_by_status.values() | list | length else 1 %}
+        {% for status, count in leads_by_status.items() %}
+        <div class="bar-row">
+          <span class="bar-label">{{ status | humanize }}</span>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ (count / (max_leads or 1) * 100) if max_leads else 0 }}%;"></div></div>
+          <span class="bar-value">{{ count }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h3>Leads by Source</h3>
+      <div class="bar-chart">
+        {% set max_source = leads_by_source.values() | max if leads_by_source.values() | list | length else 1 %}
+        {% for source, count in leads_by_source.items() %}
+        <div class="bar-row">
+          <span class="bar-label">{{ source | humanize }}</span>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ (count / (max_source or 1) * 100) if max_source else 0 }}%;"></div></div>
+          <span class="bar-value">{{ count }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Customers by Status</h3>
+      <div class="bar-chart">
+        {% set max_cust = customers_by_status.values() | max if customers_by_status.values() | list | length else 1 %}
+        {% for status, count in customers_by_status.items() %}
+        <div class="bar-row">
+          <span class="bar-label">{{ status | humanize }}</span>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ (count / (max_cust or 1) * 100) if max_cust else 0 }}%;"></div></div>
+          <span class="bar-value">{{ count }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tasks by Status</h3>
+      <div class="bar-chart">
+        {% set max_tasks = tasks_by_status.values() | max if tasks_by_status.values() | list | length else 1 %}
+        {% for status, count in tasks_by_status.items() %}
+        <div class="bar-row">
+          <span class="bar-label">{{ status | humanize }}</span>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ (count / (max_tasks or 1) * 100) if max_tasks else 0 }}%;"></div></div>
+          <span class="bar-value">{{ count }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

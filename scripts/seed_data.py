@@ -46,7 +46,7 @@ def run() -> None:
     db = SessionLocal()
     try:
         if db.query(Company).count() > 0:
-            print("Database already contains data — skipping seed. "
+            print("Database already contains data - skipping seed. "
                   "Delete data/ai_crm.db to reseed from scratch.")
             return
 
@@ -79,7 +79,7 @@ def run() -> None:
             company = random.choice(companies)
             contact = random.choice([c for c in contacts if c.company_id == company.id])
             lead = Lead(
-                title=f"{company.name} — expansion opportunity #{i + 1}",
+                title=f"{company.name} - expansion opportunity #{i + 1}",
                 status=random.choice(list(LeadStatus)),
                 source=random.choice(list(LeadSource)),
                 score=random.randint(10, 95),
@@ -114,7 +114,7 @@ def run() -> None:
                 company = random.choice(companies)
                 contact = random.choice([c for c in contacts if c.company_id == company.id])
                 deal = Deal(
-                    title=f"{company.name} — {stage.value.replace('_', ' ').title()} Deal",
+                    title=f"{company.name} - {stage.value.replace('_', ' ').title()} Deal",
                     stage=stage,
                     value=round(random.uniform(3000, 120000), 2),
                     probability={
@@ -164,7 +164,7 @@ def run() -> None:
         if companies:
             db.add(
                 Note(
-                    body="Initial discovery call went well — strong interest in the Pro plan.",
+                    body="Initial discovery call went well - strong interest in the Pro plan.",
                     author="Jordan Lee",
                     related_type=RelatedEntityType.COMPANY,
                     related_id=companies[0].id,

@@ -1,4 +1,4 @@
-"""Tests for the Companies JSON API — covers full CRUD lifecycle."""
+"""Tests for the Companies JSON API - covers full CRUD lifecycle."""
 
 from __future__ import annotations
 

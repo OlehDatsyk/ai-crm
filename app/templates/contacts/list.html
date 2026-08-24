@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Contacts{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Contacts</h1>
+    <p class="subtitle">{{ contacts | length }} contacts</p>
+  </div>
+  <div class="page-actions">
+    <form method="get" style="display:flex; gap:8px;">
+      <input type="search" name="q" placeholder="Filter by name..." value="{{ q }}">
+    </form>
+    <a href="/contacts/new" class="btn btn-primary">+ New Contact</a>
+  </div>
+</div>
+
+<div class="table-wrap">
+  {% if contacts %}
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Title</th><th>Company</th><th>Email</th><th>Phone</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for contact in contacts %}
+      <tr>
+        <td><a href="/contacts/{{ contact.id }}" class="row-link">{{ contact.full_name }}</a></td>
+        <td>{{ contact.job_title or "-" }}</td>
+        <td>{% if contact.company %}<a href="/companies/{{ contact.company.id }}">{{ contact.company.name }}</a>{% else %}-{% endif %}</td>
+        <td>{{ contact.email or "-" }}</td>
+        <td>{{ contact.phone or "-" }}</td>
+        <td class="row-actions">
+          <a href="/contacts/{{ contact.id }}/edit" class="btn btn-secondary btn-sm">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-icon">◉</span>
+    <p>No contacts found.</p>
+    <a href="/contacts/new" class="btn btn-primary">Add your first contact</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

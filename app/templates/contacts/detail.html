@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ contact.full_name }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/contacts">Contacts</a> / {{ contact.full_name }}</div>
+<div class="detail-header">
+  <div class="avatar-title">
+    <div class="avatar-circle">{{ contact.first_name[0] | upper }}{{ contact.last_name[0] | upper }}</div>
+    <div>
+      <h1>{{ contact.full_name }}</h1>
+      <p class="subtitle">{{ contact.job_title or "" }} {{ "at " ~ contact.company.name if contact.company }}</p>
+    </div>
+  </div>
+  <div class="page-actions">
+    <a href="/contacts/{{ contact.id }}/edit" class="btn btn-secondary">Edit</a>
+    <form method="post" action="/contacts/{{ contact.id }}/delete" data-confirm="Delete {{ contact.full_name }}?">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="card">
+      <div class="section-title">Contact Info</div>
+      <div class="field-list">
+        <div class="field-row"><span class="field-label">Email</span><span class="field-value">{{ contact.email or "-" }}</span></div>
+        <div class="field-row"><span class="field-label">Phone</span><span class="field-value">{{ contact.phone or "-" }}</span></div>
+        <div class="field-row"><span class="field-label">Department</span><span class="field-value">{{ contact.department or "-" }}</span></div>
+        <div class="field-row"><span class="field-label">Company</span><span class="field-value">{% if contact.company %}<a href="/companies/{{ contact.company.id }}">{{ contact.company.name }}</a>{% else %}-{% endif %}</span></div>
+      </div>
+      {% if contact.notes %}
+      <div class="section-title">Notes</div>
+      <p>{{ contact.notes }}</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div class="section-title">Related Leads</div>
+      {% if contact.leads %}
+        <div class="field-list">
+          {% for lead in contact.leads %}
+          <div class="field-row">
+            <a href="/leads/{{ lead.id }}" class="row-link">{{ lead.title }}</a>
+            <span class="badge badge-accent">{{ lead.status | humanize }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="ai-empty">No leads linked yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      {% include "partials/notes_panel.html" %}
+    </div>
+  </div>
+
+  <div>
+    {% set related_type = "contact" %}
+    {% set related_id = contact.id %}
+    {% include "partials/ai_followups_panel.html" %}
+    <div style="height:16px;"></div>
+    {% set recipient_name = contact.first_name %}
+    {% include "partials/ai_email_panel.html" %}
+    <div style="height:16px;"></div>
+    <div class="card">
+      {% include "partials/tasks_panel.html" %}
+    </div>
+  </div>
+</div>
+{% endblock %}

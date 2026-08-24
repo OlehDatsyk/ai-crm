@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Companies{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Companies</h1>
+    <p class="subtitle">{{ companies | length }} companies</p>
+  </div>
+  <div class="page-actions">
+    <form method="get" style="display:flex; gap:8px;">
+      <input type="search" name="q" placeholder="Filter by name..." value="{{ q }}">
+    </form>
+    <a href="/companies/new" class="btn btn-primary">+ New Company</a>
+  </div>
+</div>
+
+<div class="table-wrap">
+  {% if companies %}
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Industry</th><th>Website</th><th>Phone</th><th>City</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for company in companies %}
+      <tr>
+        <td><a href="/companies/{{ company.id }}" class="row-link">{{ company.name }}</a></td>
+        <td>{{ company.industry or "-" }}</td>
+        <td>{{ company.website or "-" }}</td>
+        <td>{{ company.phone or "-" }}</td>
+        <td>{{ company.city or "-" }}</td>
+        <td class="row-actions">
+          <a href="/companies/{{ company.id }}/edit" class="btn btn-secondary btn-sm">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-icon">▣</span>
+    <p>No companies found.</p>
+    <a href="/companies/new" class="btn btn-primary">Add your first company</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Meetings{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Meetings</h1>
+    <p class="subtitle">{{ meetings | length }} meetings</p>
+  </div>
+  <div class="page-actions">
+    <a href="/meetings/new" class="btn btn-primary">+ New Meeting</a>
+  </div>
+</div>
+
+<div class="table-wrap">
+  {% if meetings %}
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Date &amp; Time</th><th>Location</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for meeting in meetings %}
+      <tr>
+        <td><a href="/meetings/{{ meeting.id }}" class="row-link">{{ meeting.title }}</a></td>
+        <td>{{ meeting.starts_at | datetime }}</td>
+        <td>{{ meeting.location or "-" }}</td>
+        <td>
+          {% set s = meeting.status.value %}
+          <span class="badge {{ 'badge-success' if s == 'completed' else ('badge-danger' if s == 'cancelled' else 'badge-info') }}">{{ meeting.status | humanize }}</span>
+        </td>
+        <td class="row-actions">
+          <a href="/meetings/{{ meeting.id }}/edit" class="btn btn-secondary btn-sm">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-icon">◷</span>
+    <p>No meetings found.</p>
+    <a href="/meetings/new" class="btn btn-primary">Schedule your first meeting</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

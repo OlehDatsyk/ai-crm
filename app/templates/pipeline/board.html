@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Sales Pipeline{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Sales Pipeline</h1>
+    <p class="subtitle">Drag deals between stages to update them instantly.</p>
+  </div>
+  <div class="page-actions">
+    <a href="/pipeline/new" class="btn btn-primary">+ New Deal</a>
+  </div>
+</div>
+
+<div class="kanban-board">
+  {% for stage in stages %}
+  <div class="kanban-column" data-stage="{{ stage.value }}">
+    <div class="kanban-column-header">
+      <span class="kanban-column-title">{{ stage.value | humanize }}</span>
+      <span class="kanban-column-total">{{ totals[stage] | currency }}</span>
+    </div>
+    <div class="kanban-card-list">
+      {% for deal in board[stage] %}
+      <div class="kanban-card" draggable="true" data-deal-id="{{ deal.id }}">
+        <a href="/pipeline/{{ deal.id }}" class="kanban-card-title">{{ deal.title }}</a>
+        <div class="kanban-card-value">{{ deal.value | currency }}</div>
+        <div class="kanban-card-meta">
+          {% if deal.company %}{{ deal.company.name }} · {% endif %}{{ deal.probability }}% probability
+        </div>
+      </div>
+      {% else %}
+      <p class="ai-empty" style="padding: 8px;">No deals</p>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

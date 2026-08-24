@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Dashboard{% endblock %} · ai-crm</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<script>
+  // Apply saved theme before paint to avoid a flash of the wrong theme.
+  (function () {
+    var saved = localStorage.getItem("ai-crm-theme");
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  })();
+</script>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">AI</span>
+      <span class="brand-text">ai-crm</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-link {{ 'active' if request.url.path == '/' }}">
+        <span class="nav-icon">◧</span> Dashboard
+      </a>
+      <p class="nav-section">Relationships</p>
+      <a href="/companies" class="nav-link {{ 'active' if '/companies' in request.url.path }}">
+        <span class="nav-icon">▣</span> Companies
+      </a>
+      <a href="/contacts" class="nav-link {{ 'active' if '/contacts' in request.url.path }}">
+        <span class="nav-icon">◉</span> Contacts
+      </a>
+      <a href="/customers" class="nav-link {{ 'active' if '/customers' in request.url.path }}">
+        <span class="nav-icon">◆</span> Customers
+      </a>
+      <p class="nav-section">Sales</p>
+      <a href="/leads" class="nav-link {{ 'active' if '/leads' in request.url.path }}">
+        <span class="nav-icon">✦</span> Leads
+      </a>
+      <a href="/pipeline" class="nav-link {{ 'active' if '/pipeline' in request.url.path }}">
+        <span class="nav-icon">⬈</span> Sales Pipeline
+      </a>
+      <p class="nav-section">Work</p>
+      <a href="/tasks" class="nav-link {{ 'active' if '/tasks' in request.url.path }}">
+        <span class="nav-icon">☑</span> Tasks
+      </a>
+      <a href="/notes" class="nav-link {{ 'active' if '/notes' in request.url.path }}">
+        <span class="nav-icon">✎</span> Notes
+      </a>
+      <a href="/meetings" class="nav-link {{ 'active' if '/meetings' in request.url.path }}">
+        <span class="nav-icon">◷</span> Meetings
+      </a>
+      <a href="/calendar" class="nav-link {{ 'active' if '/calendar' in request.url.path }}">
+        <span class="nav-icon">▦</span> Calendar
+      </a>
+      <p class="nav-section">Insight</p>
+      <a href="/reports" class="nav-link {{ 'active' if '/reports' in request.url.path }}">
+        <span class="nav-icon">▤</span> Reports
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="ai-badge" title="OpenAI Responses API">✨ AI Features</span>
+    </div>
+  </aside>
+
+  <div class="main-column">
+    <header class="topbar">
+      <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">☰</button>
+
+      <form class="topbar-search" action="/search" method="get">
+        <span class="search-icon">⌕</span>
+        <input type="search" name="q" placeholder="Search companies, contacts, leads, deals..." value="{{ q if q is defined else '' }}">
+      </form>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span id="themeIcon">◐</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      {% if request.query_params.get('flash') %}
+        <div class="flash-banner">{{ request.query_params.get('flash') }}</div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

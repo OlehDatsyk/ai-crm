@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Not Found{% endblock %}
+{% block content %}
+<div class="error-page">
+  <h1>404</h1>
+  <h2>{{ detail or "We couldn't find that page." }}</h2>
+  <p>The record you're looking for may have been deleted, or the link is incorrect.</p>
+  <a href="/" class="btn btn-primary">Back to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+<div class="section-title">Tasks</div>
+{% if tasks %}
+<div class="field-list">
+  {% for task in tasks %}
+  <div class="field-row">
+    <div>
+      <span class="field-value">{{ task.title }}</span>
+      <div class="form-hint">Due {{ task.due_date | datetime if task.due_date else "no due date" }}</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="badge {{ 'badge-success' if task.status.value == 'completed' else 'badge-warning' }}">{{ task.status | humanize }}</span>
+      {% if task.status.value != 'completed' %}
+      <form method="post" action="/tasks/{{ task.id }}/complete" class="inline-form">
+        <button type="submit" class="btn btn-secondary btn-sm">Mark Done</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="ai-empty">No tasks linked to this record yet.</p>
+{% endif %}
+<a href="/tasks/new" class="btn btn-secondary btn-sm" style="margin-top:10px;">+ Add Task</a>

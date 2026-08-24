@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit Deal" if deal else "New Deal" }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/pipeline">Sales Pipeline</a> / {{ "Edit" if deal else "New" }}</div>
+<div class="page-header"><h1>{{ "Edit Deal" if deal else "New Deal" }}</h1></div>
+
+<div class="card">
+  <form method="post" action="{{ ('/pipeline/' ~ deal.id ~ '/edit') if deal else '/pipeline/new' }}">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label for="title">Deal Title</label>
+        <input type="text" id="title" name="title" required value="{{ deal.title if deal else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="stage">Stage</label>
+        <select id="stage" name="stage">
+          {% for s in stages %}
+          <option value="{{ s.value }}" {{ "selected" if deal and deal.stage == s }}>{{ s.value | humanize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="value">Deal Value ($)</label>
+        <input type="number" id="value" name="value" min="0" step="0.01" value="{{ deal.value if deal else 0 }}">
+      </div>
+      <div class="form-group">
+        <label for="probability">Win Probability (%)</label>
+        <input type="number" id="probability" name="probability" min="0" max="100" value="{{ deal.probability if deal else 10 }}">
+      </div>
+      <div class="form-group">
+        <label for="expected_close_date">Expected Close Date</label>
+        <input type="date" id="expected_close_date" name="expected_close_date" value="{{ deal.expected_close_date if deal else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="company_id">Company</label>
+        <select id="company_id" name="company_id">
+          <option value="">- None -</option>
+          {% for c in companies %}
+          <option value="{{ c.id }}" {{ "selected" if deal and deal.company_id == c.id }}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="contact_id">Contact</label>
+        <select id="contact_id" name="contact_id">
+          <option value="">- None -</option>
+          {% for c in contacts %}
+          <option value="{{ c.id }}" {{ "selected" if deal and deal.contact_id == c.id }}>{{ c.full_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="customer_id">Customer Account</label>
+        <select id="customer_id" name="customer_id">
+          <option value="">- None -</option>
+          {% for c in customers %}
+          <option value="{{ c.id }}" {{ "selected" if deal and deal.customer_id == c.id }}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes">{{ deal.notes if deal else '' }}</textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{ "Save Changes" if deal else "Create Deal" }}</button>
+      <a href="{{ ('/pipeline/' ~ deal.id) if deal else '/pipeline' }}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

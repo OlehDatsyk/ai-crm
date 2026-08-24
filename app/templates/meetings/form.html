@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit Meeting" if meeting else "New Meeting" }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/meetings">Meetings</a> / {{ "Edit" if meeting else "New" }}</div>
+<div class="page-header"><h1>{{ "Edit Meeting" if meeting else "New Meeting" }}</h1></div>
+
+<div class="card">
+  <form method="post" action="{{ ('/meetings/' ~ meeting.id ~ '/edit') if meeting else '/meetings/new' }}">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label for="title">Meeting Title</label>
+        <input type="text" id="title" name="title" required value="{{ meeting.title if meeting else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="starts_at">Starts At</label>
+        <input type="datetime-local" id="starts_at" name="starts_at" required
+          value="{{ meeting.starts_at.strftime('%Y-%m-%dT%H:%M') if meeting else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="ends_at">Ends At</label>
+        <input type="datetime-local" id="ends_at" name="ends_at"
+          value="{{ meeting.ends_at.strftime('%Y-%m-%dT%H:%M') if meeting and meeting.ends_at else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" placeholder="Office, Zoom link, etc." value="{{ meeting.location if meeting else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          {% for s in statuses %}
+          <option value="{{ s.value }}" {{ "selected" if meeting and meeting.status == s }}>{{ s.value | humanize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="attendees">Attendees</label>
+        <input type="text" id="attendees" name="attendees" placeholder="Comma-separated names or emails" value="{{ meeting.attendees if meeting else '' }}">
+      </div>
+      <div class="form-group full">
+        <label for="agenda">Agenda</label>
+        <textarea id="agenda" name="agenda">{{ meeting.agenda if meeting else '' }}</textarea>
+      </div>
+      <div class="form-group full">
+        <label for="notes">Meeting Notes</label>
+        <textarea id="notes" name="notes" placeholder="Paste raw notes here - the AI summarizer will use these.">{{ meeting.notes if meeting else '' }}</textarea>
+      </div>
+      <div class="form-group">
+        <label for="related_type">Related To (type)</label>
+        <select id="related_type" name="related_type">
+          <option value="">- None -</option>
+          {% for rt in related_types %}
+          <option value="{{ rt.value }}" {{ "selected" if meeting and meeting.related_type == rt }}>{{ rt.value | humanize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="related_id">Related To (record ID)</label>
+        <input type="number" id="related_id" name="related_id" min="1" value="{{ meeting.related_id if meeting and meeting.related_id else '' }}">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{ "Save Changes" if meeting else "Schedule Meeting" }}</button>
+      <a href="/meetings" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

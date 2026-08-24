@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Welcome back 👋</h1>
+    <p class="subtitle">Here's what's happening across your pipeline today.</p>
+  </div>
+  <div class="page-actions">
+    <a href="/leads/new" class="btn btn-secondary">+ New Lead</a>
+    <a href="/pipeline/new" class="btn btn-primary">+ New Deal</a>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Companies</div>
+    <div class="kpi-value">{{ total_companies }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Contacts</div>
+    <div class="kpi-value">{{ total_contacts }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Customers</div>
+    <div class="kpi-value">{{ total_customers }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Open Leads</div>
+    <div class="kpi-value">{{ total_leads }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Open Pipeline Value</div>
+    <div class="kpi-value">{{ open_pipeline_value | currency }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Won Value</div>
+    <div class="kpi-value">{{ won_value | currency }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Open Tasks</div>
+    <div class="kpi-value">{{ open_tasks }}</div>
+    {% if overdue_tasks %}<div class="kpi-sub" style="color: var(--danger);">{{ overdue_tasks }} overdue</div>{% endif %}
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="card">
+      <h3>Deals by Stage</h3>
+      <div class="bar-chart">
+        {% set max_deals = deals_by_stage.values() | max if deals_by_stage.values() | list | length else 1 %}
+        {% for stage, count in deals_by_stage.items() %}
+        <div class="bar-row">
+          <span class="bar-label">{{ stage | humanize }}</span>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ (count / (max_deals or 1) * 100) if max_deals else 0 }}%;"></div></div>
+          <span class="bar-value">{{ count }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Recent Leads</h3>
+      {% if recent_leads %}
+      <div class="field-list">
+        {% for lead in recent_leads %}
+        <div class="field-row">
+          <a href="/leads/{{ lead.id }}" class="row-link">{{ lead.title }}</a>
+          <span class="badge badge-accent">{{ lead.status | humanize }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p>No leads yet. <a href="/leads/new">Create your first lead</a>.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h3>Upcoming Meetings</h3>
+      {% if upcoming_meetings %}
+      <div class="field-list">
+        {% for meeting in upcoming_meetings %}
+        <div class="field-row">
+          <div>
+            <a href="/meetings/{{ meeting.id }}" class="row-link">{{ meeting.title }}</a>
+            <div class="form-hint">{{ meeting.starts_at | datetime }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p>Nothing scheduled in the next 7 days.</p>
+      {% endif %}
+      <a href="/calendar" class="btn btn-secondary btn-sm btn-block" style="margin-top: 12px;">View Calendar</a>
+    </div>
+
+    <div class="card">
+      <h3>Leads by Status</h3>
+      <div class="bar-chart">
+        {% set max_leads = leads_by_status.values() | max if leads_by_status.values() | list | length else 1 %}
+        {% for status, count in leads_by_status.items() %}
+        <div class="bar-row">
+          <span class="bar-label">{{ status | humanize }}</span>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ (count / (max_leads or 1) * 100) if max_leads else 0 }}%;"></div></div>
+          <span class="bar-value">{{ count }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

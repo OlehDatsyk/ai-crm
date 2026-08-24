@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit Contact" if contact else "New Contact" }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/contacts">Contacts</a> / {{ "Edit" if contact else "New" }}</div>
+<div class="page-header"><h1>{{ "Edit Contact" if contact else "New Contact" }}</h1></div>
+
+<div class="card">
+  <form method="post" action="{{ ('/contacts/' ~ contact.id ~ '/edit') if contact else '/contacts/new' }}">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="first_name">First Name</label>
+        <input type="text" id="first_name" name="first_name" required value="{{ contact.first_name if contact else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="last_name">Last Name</label>
+        <input type="text" id="last_name" name="last_name" required value="{{ contact.last_name if contact else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ contact.email if contact else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" value="{{ contact.phone if contact else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="job_title">Job Title</label>
+        <input type="text" id="job_title" name="job_title" value="{{ contact.job_title if contact else '' }}">
+      </div>
+      <div class="form-group">
+        <label for="department">Department</label>
+        <input type="text" id="department" name="department" value="{{ contact.department if contact else '' }}">
+      </div>
+      <div class="form-group full">
+        <label for="company_id">Company</label>
+        <select id="company_id" name="company_id">
+          <option value="">- None -</option>
+          {% for c in companies %}
+          <option value="{{ c.id }}" {{ "selected" if contact and contact.company_id == c.id }}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes">{{ contact.notes if contact else '' }}</textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{ "Save Changes" if contact else "Create Contact" }}</button>
+      <a href="{{ ('/contacts/' ~ contact.id) if contact else '/contacts' }}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
