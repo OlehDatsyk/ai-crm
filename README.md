@@ -1,5 +1,9 @@
 # ai-crm
 
+> **Live demo:** [ai-crm-hmu9.onrender.com](https://ai-crm-hmu9.onrender.com) · **Repository:** [OlehDatsyk/ai-crm](https://github.com/OlehDatsyk/ai-crm)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 An AI-powered Customer Relationship Management (CRM) application built with **FastAPI**,
 **SQLAlchemy**, **SQLite/PostgreSQL**, and the **OpenAI Responses API**.
 
