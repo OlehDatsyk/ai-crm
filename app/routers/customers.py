@@ -49,17 +49,16 @@ def customers_page(request: Request, q: str = "", db: Session = Depends(get_db))
         stmt = stmt.where(Customer.name.ilike(f"%{q}%"))
     customers = db.scalars(stmt).all()
     return templates.TemplateResponse(
-        "customers/list.html",
-        {"request": request, "customers": customers, "q": q, "statuses": list(CustomerStatus)},
+        request, "customers/list.html",
+        {"customers": customers, "q": q, "statuses": list(CustomerStatus)},
     )
 
 
 @router.get("/customers/new", response_class=HTMLResponse)
 def new_customer_page(request: Request, db: Session = Depends(get_db)):
     return templates.TemplateResponse(
-        "customers/form.html",
+        request, "customers/form.html",
         {
-            "request": request,
             "customer": None,
             "contacts": list_all(db, Contact, order_by=Contact.last_name),
             "companies": list_all(db, Company, order_by=Company.name),
@@ -82,8 +81,8 @@ def customer_detail_page(request: Request, customer_id: int, db: Session = Depen
         .order_by(Task.due_date.is_(None), Task.due_date)
     ).all()
     return templates.TemplateResponse(
-        "customers/detail.html",
-        {"request": request, "customer": customer, "notes": notes, "tasks": tasks},
+        request, "customers/detail.html",
+        {"customer": customer, "notes": notes, "tasks": tasks},
     )
 
 
@@ -91,9 +90,8 @@ def customer_detail_page(request: Request, customer_id: int, db: Session = Depen
 def edit_customer_page(request: Request, customer_id: int, db: Session = Depends(get_db)):
     customer = get_or_404(db, Customer, customer_id)
     return templates.TemplateResponse(
-        "customers/form.html",
+        request, "customers/form.html",
         {
-            "request": request,
             "customer": customer,
             "contacts": list_all(db, Contact, order_by=Contact.last_name),
             "companies": list_all(db, Company, order_by=Company.name),

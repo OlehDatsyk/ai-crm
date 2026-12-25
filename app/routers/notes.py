@@ -37,8 +37,8 @@ def _note_form_to_dict(form) -> dict:
 def notes_page(request: Request, db: Session = Depends(get_db)):
     notes = db.scalars(select(Note).order_by(Note.created_at.desc())).all()
     return templates.TemplateResponse(
-        "notes/list.html",
-        {"request": request, "notes": notes, "related_types": list(RelatedEntityType)},
+        request, "notes/list.html",
+        {"notes": notes, "related_types": list(RelatedEntityType)},
     )
 
 

@@ -53,7 +53,7 @@ def contacts_page(request: Request, q: str = "", db: Session = Depends(get_db)):
         )
     contacts = db.scalars(stmt).all()
     return templates.TemplateResponse(
-        "contacts/list.html", {"request": request, "contacts": contacts, "q": q}
+        request, "contacts/list.html", {"contacts": contacts, "q": q}
     )
 
 
@@ -61,8 +61,8 @@ def contacts_page(request: Request, q: str = "", db: Session = Depends(get_db)):
 def new_contact_page(request: Request, db: Session = Depends(get_db)):
     companies = list_all(db, Company, order_by=Company.name)
     return templates.TemplateResponse(
-        "contacts/form.html",
-        {"request": request, "contact": None, "companies": companies},
+        request, "contacts/form.html",
+        {"contact": None, "companies": companies},
     )
 
 
@@ -80,8 +80,8 @@ def contact_detail_page(request: Request, contact_id: int, db: Session = Depends
         .order_by(Task.due_date.is_(None), Task.due_date)
     ).all()
     return templates.TemplateResponse(
-        "contacts/detail.html",
-        {"request": request, "contact": contact, "notes": notes, "tasks": tasks},
+        request, "contacts/detail.html",
+        {"contact": contact, "notes": notes, "tasks": tasks},
     )
 
 
@@ -90,8 +90,8 @@ def edit_contact_page(request: Request, contact_id: int, db: Session = Depends(g
     contact = get_or_404(db, Contact, contact_id)
     companies = list_all(db, Company, order_by=Company.name)
     return templates.TemplateResponse(
-        "contacts/form.html",
-        {"request": request, "contact": contact, "companies": companies},
+        request, "contacts/form.html",
+        {"contact": contact, "companies": companies},
     )
 
 

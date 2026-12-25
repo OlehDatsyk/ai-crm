@@ -75,17 +75,16 @@ def pipeline_page(request: Request, db: Session = Depends(get_db)):
         board[deal.stage].append(deal)
     totals = {stage: sum(d.value for d in board[stage]) for stage in stages}
     return templates.TemplateResponse(
-        "pipeline/board.html",
-        {"request": request, "board": board, "stages": stages, "totals": totals},
+        request, "pipeline/board.html",
+        {"board": board, "stages": stages, "totals": totals},
     )
 
 
 @router.get("/pipeline/new", response_class=HTMLResponse)
 def new_deal_page(request: Request, db: Session = Depends(get_db)):
     return templates.TemplateResponse(
-        "pipeline/form.html",
+        request, "pipeline/form.html",
         {
-            "request": request,
             "deal": None,
             "companies": list_all(db, Company, order_by=Company.name),
             "contacts": list_all(db, Contact, order_by=Contact.last_name),
@@ -109,8 +108,8 @@ def deal_detail_page(request: Request, deal_id: int, db: Session = Depends(get_d
         .order_by(Task.due_date.is_(None), Task.due_date)
     ).all()
     return templates.TemplateResponse(
-        "pipeline/detail.html",
-        {"request": request, "deal": deal, "stages": list(DealStage), "notes": notes, "tasks": tasks},
+        request, "pipeline/detail.html",
+        {"deal": deal, "stages": list(DealStage), "notes": notes, "tasks": tasks},
     )
 
 
@@ -118,9 +117,8 @@ def deal_detail_page(request: Request, deal_id: int, db: Session = Depends(get_d
 def edit_deal_page(request: Request, deal_id: int, db: Session = Depends(get_db)):
     deal = get_or_404(db, Deal, deal_id)
     return templates.TemplateResponse(
-        "pipeline/form.html",
+        request, "pipeline/form.html",
         {
-            "request": request,
             "deal": deal,
             "companies": list_all(db, Company, order_by=Company.name),
             "contacts": list_all(db, Contact, order_by=Contact.last_name),

@@ -76,9 +76,8 @@ def reports_page(request: Request, db: Session = Depends(get_db)):
     }
 
     return templates.TemplateResponse(
-        "reports.html",
+        request, "reports.html",
         {
-            "request": request,
             "leads_by_status": leads_by_status,
             "leads_by_source": leads_by_source,
             "deals_by_stage": deals_by_stage,

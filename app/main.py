@@ -106,7 +106,7 @@ def health_check() -> dict:
 async def http_exception_handler(request: Request, exc: HTTPException):
     if exc.status_code == 404 and "application/json" not in request.headers.get("accept", ""):
         return templates.TemplateResponse(
-            "404.html", {"request": request, "detail": exc.detail}, status_code=404
+            request, "404.html", {"detail": exc.detail}, status_code=404
         )
     from fastapi.responses import JSONResponse
 
