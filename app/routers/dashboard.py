@@ -92,9 +92,8 @@ def dashboard_page(request: Request, db: Session = Depends(get_db)):
     }
 
     return templates.TemplateResponse(
-        "dashboard.html",
+        request, "dashboard.html",
         {
-            "request": request,
             "total_companies": total_companies,
             "total_contacts": total_contacts,
             "total_customers": total_customers,

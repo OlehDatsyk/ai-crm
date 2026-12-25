@@ -52,9 +52,8 @@ def calendar_page(
     next_year = year + 1 if month == 12 else year
 
     return templates.TemplateResponse(
-        "calendar.html",
+        request, "calendar.html",
         {
-            "request": request,
             "year": year,
             "month": month,
             "month_name": cal.month_name[month],

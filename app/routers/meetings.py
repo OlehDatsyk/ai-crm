@@ -60,16 +60,15 @@ def _meeting_summary_context(meeting: Meeting) -> tuple[str, str]:
 def meetings_page(request: Request, db: Session = Depends(get_db)):
     meetings = db.scalars(select(Meeting).order_by(Meeting.starts_at.desc())).all()
     return templates.TemplateResponse(
-        "meetings/list.html", {"request": request, "meetings": meetings}
+        request, "meetings/list.html", {"meetings": meetings}
     )
 
 
 @router.get("/meetings/new", response_class=HTMLResponse)
 def new_meeting_page(request: Request):
     return templates.TemplateResponse(
-        "meetings/form.html",
+        request, "meetings/form.html",
         {
-            "request": request,
             "meeting": None,
             "statuses": list(MeetingStatus),
             "related_types": list(RelatedEntityType),
@@ -81,7 +80,7 @@ def new_meeting_page(request: Request):
 def meeting_detail_page(request: Request, meeting_id: int, db: Session = Depends(get_db)):
     meeting = get_or_404(db, Meeting, meeting_id)
     return templates.TemplateResponse(
-        "meetings/detail.html", {"request": request, "meeting": meeting}
+        request, "meetings/detail.html", {"meeting": meeting}
     )
 
 
@@ -89,9 +88,8 @@ def meeting_detail_page(request: Request, meeting_id: int, db: Session = Depends
 def edit_meeting_page(request: Request, meeting_id: int, db: Session = Depends(get_db)):
     meeting = get_or_404(db, Meeting, meeting_id)
     return templates.TemplateResponse(
-        "meetings/form.html",
+        request, "meetings/form.html",
         {
-            "request": request,
             "meeting": meeting,
             "statuses": list(MeetingStatus),
             "related_types": list(RelatedEntityType),

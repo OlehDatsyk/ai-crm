@@ -32,15 +32,15 @@ def companies_page(request: Request, q: str = "", db: Session = Depends(get_db))
         stmt = stmt.where(Company.name.ilike(f"%{q}%"))
     companies = db.scalars(stmt).all()
     return templates.TemplateResponse(
-        "companies/list.html",
-        {"request": request, "companies": companies, "q": q},
+        request, "companies/list.html",
+        {"companies": companies, "q": q},
     )
 
 
 @router.get("/companies/new", response_class=HTMLResponse)
 def new_company_page(request: Request):
     return templates.TemplateResponse(
-        "companies/form.html", {"request": request, "company": None}
+        request, "companies/form.html", {"company": None}
     )
 
 
@@ -58,8 +58,8 @@ def company_detail_page(request: Request, company_id: int, db: Session = Depends
         .order_by(Task.due_date.is_(None), Task.due_date)
     ).all()
     return templates.TemplateResponse(
-        "companies/detail.html",
-        {"request": request, "company": company, "notes": notes, "tasks": tasks},
+        request, "companies/detail.html",
+        {"company": company, "notes": notes, "tasks": tasks},
     )
 
 
@@ -67,7 +67,7 @@ def company_detail_page(request: Request, company_id: int, db: Session = Depends
 def edit_company_page(request: Request, company_id: int, db: Session = Depends(get_db)):
     company = get_or_404(db, Company, company_id)
     return templates.TemplateResponse(
-        "companies/form.html", {"request": request, "company": company}
+        request, "companies/form.html", {"company": company}
     )
 
 

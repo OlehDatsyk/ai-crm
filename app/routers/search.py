@@ -62,6 +62,6 @@ def search_page(request: Request, q: str = "", db: Session = Depends(get_db)):
     total_results = sum(len(v) for v in results.values())
 
     return templates.TemplateResponse(
-        "search.html",
-        {"request": request, "q": q, "results": results, "total_results": total_results},
+        request, "search.html",
+        {"q": q, "results": results, "total_results": total_results},
     )

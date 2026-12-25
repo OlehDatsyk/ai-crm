@@ -49,9 +49,8 @@ def tasks_page(request: Request, status: str = "", db: Session = Depends(get_db)
         stmt = stmt.where(Task.status == TaskStatus(status))
     tasks = db.scalars(stmt).all()
     return templates.TemplateResponse(
-        "tasks/list.html",
+        request, "tasks/list.html",
         {
-            "request": request,
             "tasks": tasks,
             "status": status,
             "statuses": list(TaskStatus),
@@ -63,9 +62,8 @@ def tasks_page(request: Request, status: str = "", db: Session = Depends(get_db)
 @router.get("/tasks/new", response_class=HTMLResponse)
 def new_task_page(request: Request):
     return templates.TemplateResponse(
-        "tasks/form.html",
+        request, "tasks/form.html",
         {
-            "request": request,
             "task": None,
             "statuses": list(TaskStatus),
             "priorities": list(TaskPriority),
@@ -78,9 +76,8 @@ def new_task_page(request: Request):
 def edit_task_page(request: Request, task_id: int, db: Session = Depends(get_db)):
     task = get_or_404(db, Task, task_id)
     return templates.TemplateResponse(
-        "tasks/form.html",
+        request, "tasks/form.html",
         {
-            "request": request,
             "task": task,
             "statuses": list(TaskStatus),
             "priorities": list(TaskPriority),

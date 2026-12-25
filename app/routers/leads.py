@@ -67,9 +67,8 @@ def leads_page(request: Request, status: str = "", db: Session = Depends(get_db)
         stmt = stmt.where(Lead.status == LeadStatus(status))
     leads = db.scalars(stmt).all()
     return templates.TemplateResponse(
-        "leads/list.html",
+        request, "leads/list.html",
         {
-            "request": request,
             "leads": leads,
             "status": status,
             "statuses": list(LeadStatus),
@@ -80,9 +79,8 @@ def leads_page(request: Request, status: str = "", db: Session = Depends(get_db)
 @router.get("/leads/new", response_class=HTMLResponse)
 def new_lead_page(request: Request, db: Session = Depends(get_db)):
     return templates.TemplateResponse(
-        "leads/form.html",
+        request, "leads/form.html",
         {
-            "request": request,
             "lead": None,
             "contacts": list_all(db, Contact, order_by=Contact.last_name),
             "companies": list_all(db, Company, order_by=Company.name),
@@ -106,8 +104,8 @@ def lead_detail_page(request: Request, lead_id: int, db: Session = Depends(get_d
         .order_by(Task.due_date.is_(None), Task.due_date)
     ).all()
     return templates.TemplateResponse(
-        "leads/detail.html",
-        {"request": request, "lead": lead, "notes": notes, "tasks": tasks},
+        request, "leads/detail.html",
+        {"lead": lead, "notes": notes, "tasks": tasks},
     )
 
 
@@ -115,9 +113,8 @@ def lead_detail_page(request: Request, lead_id: int, db: Session = Depends(get_d
 def edit_lead_page(request: Request, lead_id: int, db: Session = Depends(get_db)):
     lead = get_or_404(db, Lead, lead_id)
     return templates.TemplateResponse(
-        "leads/form.html",
+        request, "leads/form.html",
         {
-            "request": request,
             "lead": lead,
             "contacts": list_all(db, Contact, order_by=Contact.last_name),
             "companies": list_all(db, Company, order_by=Company.name),
